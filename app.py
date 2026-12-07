@@ -168,7 +168,7 @@ def get_adventure():
     return jsonify(read_adventure())
 
 
-@app.put("/api/adventure")
+@app.put("/admin/api/adventure")
 def put_adventure():
     data = request.get_json(silent=True)
     errors = validate_adventure(data)
