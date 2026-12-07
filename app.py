@@ -105,7 +105,7 @@ def validate_adventure(data: object) -> list[str]:
         else:
             for key in ("heaven_ethics_min", "rich_money_min"):
                 value = rules.get(key)
-                if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)):
+                if key in rules and (isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)):
                     errors.append(f'Ending rule "{key}" must be a finite number.')
 
     start_scene = data.get("start_scene")

@@ -245,7 +245,9 @@
     ethicsInput.value = rules.heaven_ethics_min;
     moneyInput.value = rules.rich_money_min;
     const updateRule = (input, key) => {
-      const value = Number(input.value);
+      const raw = input.value.trim();
+      if (!raw) return;
+      const value = Number(raw);
       if (!Number.isFinite(value)) return;
       adventure.ending_rules[key] = value;
       saveSoon();
@@ -254,7 +256,7 @@
     moneyInput.addEventListener("input", () => updateRule(moneyInput, "rich_money_min"));
     [ethicsInput, moneyInput].forEach((input) => input.addEventListener("blur", () => {
       const key = input.id === "heavenEthicsMin" ? "heaven_ethics_min" : "rich_money_min";
-      if (!Number.isFinite(Number(input.value))) input.value = adventure.ending_rules[key];
+      if (!input.value.trim() || !Number.isFinite(Number(input.value))) input.value = adventure.ending_rules[key];
     }));
   }
 
