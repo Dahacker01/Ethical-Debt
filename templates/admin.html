@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ethical Debt · Adventure editor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="/admin"><span class="brand-mark">↗</span><span>Ethical Debt<small>Ethics adventure builder</small></span></a>
+      <div class="top-actions">
+        <div class="mode-switch"><span class="active">Admin</span><a href="/play">Player</a></div>
+        <button class="button" id="importBtn">↑ Import</button>
+        <button class="button" id="exportBtn">↓ Export</button>
+        <input id="fileInput" type="file" accept=".json,application/json" hidden>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="admin-head">
+        <div><div class="eyebrow">Adventure editor</div><h1 id="adventureTitleDisplay">Loading…</h1></div>
+        <div class="head-right"><div class="status"><span class="dot"></span><span id="sceneCount">0 scenes</span><span>·</span><span id="startSceneLabel">Start: —</span><span id="saveStatus">Loading</span></div><a class="button primary" href="/play" target="_blank" rel="noopener">▶ Preview story</a></div>
+      </section>
+      <section class="editor-layout">
+        <div class="map-area">
+          <div class="map-toolbar"><div class="map-toolbar-left"><div><strong>Story map</strong><span class="hint">Drag scenes to arrange them. Select a scene to edit it.</span></div><select class="scene-picker" id="scenePicker" aria-label="Jump to scene"></select></div><button class="button" id="addSceneBtn">＋ Add scene</button></div>
+          <div class="map-board" id="mapBoard"><div class="map-inner" id="mapInner"><svg class="edges" id="edges" viewBox="0 0 1100 620" aria-hidden="true"></svg><div id="nodes"></div></div></div>
+          <div class="import-note">Your map saves to this program as you edit. Use <b>Import</b> to load a JSON adventure, or <b>Export</b> to download the current map.</div>
+        </div>
+        <aside class="inspector"><div class="inspector-head"><strong>Scene details</strong><button class="button icon subtle" id="closeInspector" title="Clear selection">×</button></div><div class="inspector-body" id="inspectorBody"></div><div class="inspector-foot" id="inspectorFoot"></div></aside>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><h3>Add imported scenes?</h3><p id="modalText"></p><div class="modal-actions"><button class="button" id="cancelImport">Cancel</button><button class="button primary" id="confirmImport">Add scenes</button></div></div></div>
+  <script src="{{ url_for('static', filename='admin.js') }}" defer></script>
+</body>
+</html>

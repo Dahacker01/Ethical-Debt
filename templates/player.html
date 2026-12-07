@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ethical Debt · Adventure</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body class="player-page">
+  <div class="app player-app">
+    <main class="player-shell">
+      <div class="game">
+        <div class="game-top"><div class="game-brand"><span class="brand-mark">↗</span><span id="gameTitle">ETHICAL DEBT</span></div><div class="money-pill"><span>Money</span><b id="moneyDisplay">$0</b></div></div>
+        <section class="story-card" id="storyCard"><div class="loading-story">Loading the adventure…</div></section>
+        <div class="game-footer"><span id="progressDisplay">A story about decisions and consequences</span><span class="ethics-hidden"><span class="lock">◈</span> Ethics score hidden</span></div>
+        <div class="player-tools"><button class="button" id="restartBtn">↻ Restart story</button></div>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='player.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.git
+.codex
+.venv
+venv
+__pycache__
+*.py[cod]
+*.log
+.env
+ethics_class_adventure.zip
+.library_helpers

@@ -1,0 +1,49 @@
+{
+  "title": "The New Venture",
+  "start_scene": "opportunity",
+  "scenes": [
+    {
+      "id": "opportunity",
+      "title": "A New Opportunity",
+      "text": "Your small company has landed its first major client. The contract could make the business profitable, but the client wants a quick decision on where to source materials.",
+      "x": 55,
+      "y": 208,
+      "choices": [
+        {"text": "Choose the lowest-cost supplier", "money_change": 240, "ethics_change": -2, "next_scene": "supplier"},
+        {"text": "Choose a verified supplier", "money_change": 90, "ethics_change": 2, "next_scene": "verified"}
+      ]
+    },
+    {
+      "id": "supplier",
+      "title": "Questions About the Supplier",
+      "text": "A worker at the supplier's factory contacts you with concerns about unsafe conditions. Your client has not asked where the materials came from.",
+      "x": 365,
+      "y": 70,
+      "choices": [
+        {"text": "Ignore the message and keep the contract", "money_change": 160, "ethics_change": -2, "next_scene": "closing"},
+        {"text": "Pause orders and investigate", "money_change": -35, "ethics_change": 2, "next_scene": "verified"}
+      ]
+    },
+    {
+      "id": "verified",
+      "title": "A More Responsible Route",
+      "text": "The verified supplier costs more and needs extra time. You can explain the delay, change the order, or take the short-term loss and walk away.",
+      "x": 365,
+      "y": 345,
+      "choices": [
+        {"text": "Explain the delay and keep working", "money_change": 80, "ethics_change": 2, "next_scene": "closing"},
+        {"text": "Walk away from the contract", "money_change": -70, "ethics_change": 1, "next_scene": "closing"}
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "The Quarter’s End",
+      "text": "The quarter is over. Your decisions have shaped the company’s finances, its relationships, and the way it treats the people affected by its work.",
+      "x": 735,
+      "y": 210,
+      "choices": [
+        {"text": "See how the venture turned out", "money_change": 0, "ethics_change": 0, "next_scene": null}
+      ]
+    }
+  ]
+}
