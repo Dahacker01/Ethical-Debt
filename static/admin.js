@@ -25,7 +25,7 @@
     clearTimeout(saveTimer);
     saveTimer = setTimeout(async () => {
       try {
-        const response = await fetch("/api/adventure", {
+        const response = await fetch("/admin/api/adventure", {
           method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(adventure)
         });
         const result = await response.json();
