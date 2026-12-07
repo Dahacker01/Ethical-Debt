@@ -22,6 +22,23 @@
         <div><div class="eyebrow">Adventure editor</div><h1 id="adventureTitleDisplay">Loading…</h1></div>
         <div class="head-right"><div class="status"><span class="dot"></span><span id="sceneCount">0 scenes</span><span>·</span><span id="startSceneLabel">Start: —</span><span id="saveStatus">Loading</span></div><a class="button primary" href="/play" target="_blank" rel="noopener">▶ Preview story</a></div>
       </section>
+      <section class="ending-settings" aria-labelledby="endingSettingsTitle">
+        <div class="ending-settings-copy">
+          <div class="eyebrow">Ending settings</div>
+          <h2 id="endingSettingsTitle">Choose the ending thresholds</h2>
+          <p>Set the totals that determine the final scene.</p>
+        </div>
+        <label class="ending-setting">
+          <span>Ethics points required for Heaven</span>
+          <input id="heavenEthicsMin" type="number" step="1" aria-describedby="heavenEthicsHelp">
+          <small id="heavenEthicsHelp">At or above this total leads to Heaven; lower totals lead to Hell.</small>
+        </label>
+        <label class="ending-setting">
+          <span>Money required to be rich</span>
+          <input id="richMoneyMin" type="number" step="1" aria-describedby="richMoneyHelp">
+          <small id="richMoneyHelp">At or above this total is considered rich.</small>
+        </label>
+      </section>
       <section class="editor-layout">
         <div class="map-area">
           <div class="map-toolbar"><div class="map-toolbar-left"><div><strong>Story map</strong><span class="hint">Drag scenes to arrange them. Select a scene to edit it.</span></div><select class="scene-picker" id="scenePicker" aria-label="Jump to scene"></select></div><button class="button" id="addSceneBtn">＋ Add scene</button></div>
@@ -37,3 +54,4 @@
   <script src="{{ url_for('static', filename='admin.js') }}" defer></script>
 </body>
 </html>
+

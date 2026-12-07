@@ -11,3 +11,24 @@
 .scene-node.selected{z-index:5}
 .scene-node.dragging{z-index:10!important;cursor:grabbing;transform:none;transition:none;box-shadow:0 14px 35px #1c382b30}
 @media(max-width:600px){.map-toolbar-left{align-items:flex-start;gap:8px;flex-direction:column}.scene-picker{max-width:100%;width:100%}}
+
+
+/* Ending art and admin ending thresholds */
+.ending-art{width:min(100%,600px);aspect-ratio:3/2;margin:0 auto 20px;border-radius:14px;background-image:url("/static/ending-art-sheet.png");background-size:200% 200%;background-repeat:no-repeat;box-shadow:0 12px 28px rgba(30,45,33,.14)}
+.ending-art-rich-high{background-position:0 0}
+.ending-art-poor-high{background-position:100% 0}
+.ending-art-rich-low{background-position:0 100%}
+.ending-art-poor-low{background-position:100% 100%}
+.ending-realm{display:inline-block;margin:0 0 10px;padding:6px 11px;border-radius:999px;background:#f1f4f1;color:#58675d;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ending-description{max-width:560px;margin:0 auto;color:#647268}
+.ending-funds{margin:13px 0 0!important;color:#718076;font-size:13px}
+.ending-funds strong{color:var(--green-dark);font-size:18px}
+.ending-settings{display:grid;grid-template-columns:minmax(220px,1fr) minmax(190px,.8fr) minmax(190px,.8fr);gap:18px;align-items:center;padding:15px 26px;border-bottom:1px solid var(--line);background:#fbfcfa}
+.ending-settings-copy h2{margin:3px 0 4px;font-size:16px;letter-spacing:-.03em}
+.ending-settings-copy p{margin:0;color:var(--muted);font-size:11px}
+.ending-setting{display:flex;flex-direction:column;gap:6px;color:#536157;font-size:11px;font-weight:750}
+.ending-setting input{width:100%;max-width:220px;border:1px solid #dce5de;border-radius:8px;background:white;padding:8px 10px;color:var(--ink)}
+.ending-setting small{max-width:260px;color:#7b877e;font-size:10px;font-weight:450;line-height:1.4}
+@media(max-width:900px){.ending-settings{grid-template-columns:1fr 1fr;padding:15px 18px}.ending-settings-copy{grid-column:1/-1}}
+@media(max-width:600px){.ending-settings{grid-template-columns:1fr;gap:12px}.ending-settings-copy{grid-column:auto}.ending-setting input{max-width:none}.ending{padding:16px 0}}
+

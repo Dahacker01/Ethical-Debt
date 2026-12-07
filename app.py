@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import tempfile
 from pathlib import Path
@@ -17,6 +18,7 @@ app = Flask(__name__)
 DEFAULT_ADVENTURE = {
     "title": "The New Venture",
     "start_scene": "opportunity",
+    "ending_rules": {"heaven_ethics_min": 1, "rich_money_min": 250},
     "scenes": [
         {
             "id": "opportunity",
@@ -96,6 +98,16 @@ def validate_adventure(data: object) -> list[str]:
         if not isinstance(scene.get("choices"), list):
             errors.append(f'Scene "{scene_id or index}" needs a choices array.')
 
+    rules = data.get("ending_rules")
+    if rules is not None:
+        if not isinstance(rules, dict):
+            errors.append("Ending rules must be an object.")
+        else:
+            for key in ("heaven_ethics_min", "rich_money_min"):
+                value = rules.get(key)
+                if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)):
+                    errors.append(f'Ending rule "{key}" must be a finite number.')
+
     start_scene = data.get("start_scene")
     if start_scene and start_scene not in ids:
         errors.append(f'Starting scene "{start_scene}" was not found.')
@@ -164,6 +176,11 @@ def put_adventure():
         return jsonify({"errors": errors}), 400
     if not data.get("start_scene"):
         data["start_scene"] = data["scenes"][0]["id"]
+    rules = data.get("ending_rules") if isinstance(data.get("ending_rules"), dict) else {}
+    data["ending_rules"] = {
+        "heaven_ethics_min": rules.get("heaven_ethics_min", 1),
+        "rich_money_min": rules.get("rich_money_min", 250),
+    }
     save_adventure(data)
     return jsonify({"ok": True, "title": data["title"], "scene_count": len(data["scenes"])})
 
@@ -171,3 +188,4 @@ def put_adventure():
 if __name__ == "__main__":
     ensure_adventure_file()
     app.run(host="127.0.0.1", port=5000, debug=False)
+

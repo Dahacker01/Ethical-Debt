@@ -238,6 +238,26 @@
       selectedId = adventure.scenes[0].id; renderMap(); renderInspector(); saveSoon(); toast("Scene deleted");
     });
   }
+  function renderSettings() {
+    const rules = adventure.ending_rules;
+    const ethicsInput = $("heavenEthicsMin");
+    const moneyInput = $("richMoneyMin");
+    ethicsInput.value = rules.heaven_ethics_min;
+    moneyInput.value = rules.rich_money_min;
+    const updateRule = (input, key) => {
+      const value = Number(input.value);
+      if (!Number.isFinite(value)) return;
+      adventure.ending_rules[key] = value;
+      saveSoon();
+    };
+    ethicsInput.addEventListener("input", () => updateRule(ethicsInput, "heaven_ethics_min"));
+    moneyInput.addEventListener("input", () => updateRule(moneyInput, "rich_money_min"));
+    [ethicsInput, moneyInput].forEach((input) => input.addEventListener("blur", () => {
+      const key = input.id === "heavenEthicsMin" ? "heaven_ethics_min" : "rich_money_min";
+      if (!Number.isFinite(Number(input.value))) input.value = adventure.ending_rules[key];
+    }));
+  }
+
   function addScene() {
     let number = 1, id;
     do { id = `scene_${number++}`; } while (sceneById(id));
@@ -269,7 +289,16 @@
       y: Number.isFinite(Number(scene.y)) ? Number(scene.y) : 70 + Math.floor(index / 3) * 215,
       choices: (scene.choices || []).map((choice) => ({ text: String(choice.text || "Continue"), money_change: Number(choice.money_change) || 0, ethics_change: Number(choice.ethics_change) || 0, next_scene: choice.next_scene || null }))
     }));
-    return { title: data.title.trim(), start_scene: data.start_scene || scenes[0].id, scenes };
+    const rules = data.ending_rules || {};
+    return {
+      title: data.title.trim(),
+      start_scene: data.start_scene || scenes[0].id,
+      ending_rules: {
+        heaven_ethics_min: Number.isFinite(Number(rules.heaven_ethics_min)) ? Number(rules.heaven_ethics_min) : 1,
+        rich_money_min: Number.isFinite(Number(rules.rich_money_min)) ? Number(rules.rich_money_min) : 250,
+      },
+      scenes
+    };
   }
   $("addSceneBtn").addEventListener("click", addScene);
   $("closeInspector").addEventListener("click", () => { selectedId = null; renderMap(); renderInspector(); });
@@ -331,6 +360,7 @@
     link.click(); URL.revokeObjectURL(link.href);
   });
   fetch("/api/adventure").then((response) => response.json()).then((data) => {
-    adventure = normalize(data); selectedId = adventure.start_scene; setSaveStatus("Saved"); renderMap(); renderInspector();
+    adventure = normalize(data); selectedId = adventure.start_scene; setSaveStatus("Saved"); renderSettings(); renderMap(); renderInspector();
   }).catch(() => { toast("Could not load the adventure. Refresh the page to try again."); setSaveStatus("Load failed", true); });
 })();
+

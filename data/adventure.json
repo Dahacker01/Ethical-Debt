@@ -9,8 +9,18 @@
       "x": 55,
       "y": 208,
       "choices": [
-        {"text": "Choose the lowest-cost supplier", "money_change": 240, "ethics_change": -2, "next_scene": "supplier"},
-        {"text": "Choose a verified supplier", "money_change": 90, "ethics_change": 2, "next_scene": "verified"}
+        {
+          "text": "Choose the lowest-cost supplier",
+          "money_change": 240,
+          "ethics_change": -2,
+          "next_scene": "supplier"
+        },
+        {
+          "text": "Choose a verified supplier",
+          "money_change": 90,
+          "ethics_change": 2,
+          "next_scene": "verified"
+        }
       ]
     },
     {
@@ -20,8 +30,24 @@
       "x": 365,
       "y": 70,
       "choices": [
-        {"text": "Ignore the message and keep the contract", "money_change": 160, "ethics_change": -2, "next_scene": "closing"},
-        {"text": "Pause orders and investigate", "money_change": -35, "ethics_change": 2, "next_scene": "verified"}
+        {
+          "text": "Ignore the message and keep the contract",
+          "money_change": 160,
+          "ethics_change": -2,
+          "next_scene": "closing"
+        },
+        {
+          "text": "Pause orders and investigate",
+          "money_change": -35,
+          "ethics_change": 2,
+          "next_scene": "verified"
+        },
+        {
+          "text": "End the contract quietly without reporting the safety concern",
+          "money_change": -80,
+          "ethics_change": -2,
+          "next_scene": "closing"
+        }
       ]
     },
     {
@@ -31,8 +57,18 @@
       "x": 365,
       "y": 345,
       "choices": [
-        {"text": "Explain the delay and keep working", "money_change": 80, "ethics_change": 2, "next_scene": "closing"},
-        {"text": "Walk away from the contract", "money_change": -70, "ethics_change": 1, "next_scene": "closing"}
+        {
+          "text": "Explain the delay and keep working",
+          "money_change": 80,
+          "ethics_change": 2,
+          "next_scene": "closing"
+        },
+        {
+          "text": "Walk away from the contract",
+          "money_change": -70,
+          "ethics_change": 1,
+          "next_scene": "closing"
+        }
       ]
     },
     {
@@ -42,8 +78,18 @@
       "x": 735,
       "y": 210,
       "choices": [
-        {"text": "See how the venture turned out", "money_change": 0, "ethics_change": 0, "next_scene": null}
+        {
+          "text": "See how the venture turned out",
+          "money_change": 0,
+          "ethics_change": 0,
+          "next_scene": null
+        }
       ]
     }
-  ]
+  ],
+  "ending_rules": {
+    "heaven_ethics_min": 1,
+    "rich_money_min": 250
+  }
 }
+
